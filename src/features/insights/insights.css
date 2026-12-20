@@ -1,0 +1,82 @@
+/* Insights tab: dark glass cards with a soft gold border. Read-only dashboard. */
+.ins { --ink: #f3e3b6; --ink-2: #bba97f; color: var(--ink); }
+.ins__switch { display: flex; gap: 2px; padding: 3px; border: 1px solid rgb(230 199 127 / 0.4); border-radius: 999px; background: rgb(18 22 46 / 0.6); }
+.ins__switch button { padding: 5px 15px; border: 0; border-radius: 999px; background: transparent; color: #cdbb8c; font: inherit; cursor: pointer; }
+.ins__switch button[aria-pressed='true'] { background: #e6c77f; color: #1b1630; font-weight: 600; }
+.ins__switch button:focus-visible { outline: 2px solid #f6e2a6; outline-offset: 2px; }
+.ins__error { color: #e8a0a0; }
+.ins__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.ins__grid > .icard { grid-column: span 4; }
+.ins__grid > .ins__wide { grid-column: 1 / -1; }
+.ins__grid > .icard:nth-child(5) { grid-column: span 5; }
+.ins__grid > .icard:nth-child(6) { grid-column: span 7; }
+@media (max-width: 1100px) { .ins__grid > .icard, .ins__grid > .icard:nth-child(n) { grid-column: 1 / -1; } }
+
+.icard { position: relative; padding: 14px 20px 16px; background: rgb(18 22 46 / 0.72); backdrop-filter: blur(6px); border: 1px solid rgb(230 199 127 / 0.5); border-radius: 10px; box-shadow: 0 0 24px rgb(214 170 90 / 0.14), inset 0 0 0 1px rgb(255 240 200 / 0.05); }
+.icard__title { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; font: 600 0.8rem 'Cinzel', Georgia, serif; letter-spacing: 0.16em; text-transform: uppercase; color: #e6c77f; }
+.icard__title small { font: 0.75rem 'Segoe UI', system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.icard__empty { margin: 14px 0; color: var(--ink-2); font-style: italic; }
+
+.mtlegend { display: flex; gap: 18px; margin-bottom: 4px; font-size: 0.75rem; color: var(--ink-2); }
+.mtlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.mtlegend__bar { width: 11px; height: 8px; border-radius: 2px; background: #7c80c4; }
+.mtlegend__line { width: 14px; height: 2px; background: #f6e2a6; }
+.mtchart { display: block; width: 100%; height: auto; }
+.mtchart__grid { stroke: rgb(230 199 127 / 0.16); }
+.mtchart__axis { fill: var(--ink-2); font-size: 11px; }
+.mtchart__line { fill: none; stroke: #f6e2a6; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mtchart__glow { fill: none; stroke: #f6e2a6; stroke-width: 5; opacity: 0.4; }
+.mtchart__dot { fill: #f6e2a6; stroke: #1b1630; stroke-width: 1; }
+.ins__note { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 0; padding: 9px 14px; border-radius: 8px; border: 1px solid rgb(230 199 127 / 0.25); background: rgb(230 199 127 / 0.09); color: #efe3c0; }
+.ins__note > span:first-child { color: #e6c77f; }
+.ins__note b { display: block; color: #f6e2a6; font-weight: 600; }
+.ins__note small { display: block; margin-top: 2px; color: var(--ink-2); }
+
+.emix { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.emix li { display: grid; grid-template-columns: 26px 74px 1fr 26px; align-items: center; gap: 8px; }
+.emix__emoji { font-size: 1.1rem; }
+.emix__name { color: #cdbb8c; font-size: 0.85rem; }
+.emix__track { display: block; height: 8px; border-radius: 5px; background: rgb(11 16 42 / 0.8); }
+.emix__track i { display: block; height: 100%; border-radius: 5px; }
+.emix b { text-align: right; color: var(--ink); }
+
+.wdchart__plot, .wdchart__labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.wdchart__plot { position: relative; height: 112px; }
+.wdchart__bar { display: flex; align-items: flex-end; overflow: hidden; border-radius: 6px; background: rgb(11 16 42 / 0.8); }
+.wdchart__bar i { display: block; width: 100%; background: linear-gradient(0deg, #9a7a2c, #f6e2a6); }
+.wdchart__labels { margin-top: 6px; text-align: center; }
+.wdchart__labels span { display: block; font-size: 0.72rem; color: var(--ink-2); }
+.wdchart__labels b { font-size: 0.82rem; color: var(--ink); }
+.wdchart__avg { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgb(246 226 166 / 0.7); pointer-events: none; }
+.wdchart__avg span { position: absolute; left: 3px; top: -14px; font-size: 0.65rem; color: var(--ink-2); }
+
+.hab__top { display: flex; align-items: center; justify-content: space-around; margin-bottom: 12px; text-align: center; }
+.hab__top b { display: block; font: 600 1.7rem 'Cinzel', Georgia, serif; color: #f6e2a6; }
+.hab__top span { font-size: 0.75rem; color: var(--ink-2); }
+.hab__top i { width: 1px; height: 38px; background: rgb(230 199 127 / 0.3); }
+.hab__rings { display: flex; justify-content: space-around; margin: 0; padding: 0; list-style: none; }
+.hab__rings li { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 30%; }
+.hab__rings span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; color: #cdbb8c; }
+.hab__bg { fill: none; stroke: rgb(11 16 42 / 0.9); stroke-width: 6; }
+.hab__fg { fill: none; stroke: #e6c77f; stroke-width: 6; stroke-linecap: round; }
+.hab__rings text { fill: #f3e3b6; font-size: 13px; font-weight: 600; }
+
+.mel { display: grid; margin: 0; padding: 0; list-style: none; }
+.mel li { display: grid; grid-template-columns: 22px 1fr 26px 34px; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgb(230 199 127 / 0.16); }
+.mel li:last-child { border-bottom: 0; }
+.mel__rank { font: 600 0.9rem 'Cinzel', serif; color: #e6c77f; }
+.mel b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.mel small { color: var(--ink-2); }
+.mel__emoji { font-size: 1.05rem; }
+.mel em { font-style: normal; text-align: right; color: #cdbb8c; }
+
+.shl__tiles { display: flex; gap: 12px; }
+.shl__tiles > div { flex: 1; padding: 9px 6px; text-align: center; border: 1px solid rgb(230 199 127 / 0.3); border-radius: 8px; background: rgb(11 16 42 / 0.55); }
+.shl__tiles b { display: block; font: 600 1.6rem 'Cinzel', Georgia, serif; color: #f6e2a6; }
+.shl__tiles span { font-size: 0.74rem; color: var(--ink-2); }
+.shl__shelf { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4px; min-height: 120px; margin-top: 12px; padding-bottom: 9px; pointer-events: none; }
+.shl__shelf small { align-self: center; color: var(--ink-2); font-style: italic; }
+.shl__shelf > i { position: absolute; left: 12%; right: 12%; bottom: 0; height: 9px; border-radius: 3px; background: linear-gradient(#e0b256, #a87a2c 55%, #6d4a14); box-shadow: 0 6px 10px #0008; }
+.shl__shelf .spine-wrap { zoom: 0.78; }
+.shl__line { margin: 10px 0 0; text-align: center; font-size: 0.82rem; color: var(--ink-2); }
+.shl__line b { color: var(--ink); }
