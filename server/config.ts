@@ -1,6 +1,13 @@
 /** Runtime configuration read from the environment. */
 import path from 'node:path'
 
+// Optional .env (e.g. SUPERAPP_DB=data/personal.db) so a private database stays out of git.
+try {
+  process.loadEnvFile('.env')
+} catch {
+  // No .env file: use the defaults.
+}
+
 /** Vite dev-server port. The API only accepts requests whose Host/Origin points at these ports. */
 export const WEB_PORT = 5173
 

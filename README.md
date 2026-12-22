@@ -1,7 +1,23 @@
 # Chronicle
 
 A personal, local-first desktop web app (runs on your own machine, no accounts, no cloud).
-Start it with `npm start`, then open http://localhost:3001. Data lives in `data/` (SQLite).
+Start it with `npm start`, then open http://localhost:3001. Data lives in a single SQLite file, `data/superapp.db`.
+
+## Getting started
+
+```
+git clone <repo-url>
+cd <repo>
+npm install
+npm start
+```
+
+The repository ships `data/superapp.db`, an empty database with the full schema (migrations run automatically on start),
+so a fresh clone works immediately and everything you enter is written straight into that file.
+
+To keep your own entries out of commits, either run `git update-index --skip-worktree data/superapp.db`,
+or point the app at a private file: create a `.env` containing `SUPERAPP_DB=data/personal.db` (both `.env` and
+`data/backups/` are git-ignored).
 
 ## Tabs
 
